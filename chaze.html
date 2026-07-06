@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>PrimeWater Billing Management System</title>
+ <style>
+ body {
+ font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+ background: linear-gradient(135deg, #f0f4f8 0%, #d9e6f2 100%);
+ margin: 0;
+ padding: 40px 20px;
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ min-height: 100vh;
+ box-sizing: border-box;
+ }
+ .dashboard {
+ background-color: #ffffff;
+ border-radius: 16px;
+ box-shadow: 0 10px 30px rgba(0, 102, 204, 0.1);
+ border: 1px solid #c2daf8;
+ width: 100%;
+ max-width: 960px;
+ overflow: hidden;
+ display: flex;
+ flex-direction: column;
+ }
+ .header-banner {
+ background: #ffffff;
+ padding: 20px 40px;
+ border-bottom: 2px solid #edf2f7;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ }
+ .logo-area img {
+ height: 55px;
+ object-fit: contain;
+ }
+ .header-title h1 {
+ color: #0066CC;
+ margin: 0;
+ font-size: 22px;
+ font-weight: 700;
+ letter-spacing: -0.5px;
+ text-align: right;
+ }
+ .header-title p {
+ margin: 4px 0 0 0;
+ font-size: 13px;
+ color: #666666;
+ text-align: right;
+ }
+ .main-content {
+ display: grid;
+ grid-template-columns: 1.1fr 0.9fr;
+ gap: 0;
+ }
+ .panel {
+ padding: 40px;
+ }
+ .form-panel {
+ border-right: 1px solid #edf2f7;
+ background-color: #ffffff;
+ }
+ .output-panel {
+ background-color: #f8fafc;
+ display: flex;
+ flex-direction: column;
+ justify-content: space-between;
+ }
+ .form-grid {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 16px;
+ margin-bottom: 16px;
+ }
+ .form-group {
+ margin-bottom: 18px;
+ }
+ .full-width {
+ grid-column: span 2;
+ }
+ label {
+ display: block;
+ font-weight: 600;
+ margin-bottom: 8px;
+ color: #2d3748;
+ font-size: 13px;
+ text-transform: uppercase;
+ letter-spacing: 0.5px;
+ }
+ input[type="text"],
+ input[type="number"],
+ input[type="date"],
+ select {
+ width: 100%;
+ padding: 12px 14px;
+ border: 1px solid #cbd5e1;
+ border-radius: 8px;
+ font-size: 15px;
+ color: #334155;
+ background-color: #ffffff;
+ box-sizing: border-box;
+ transition: all 0.2s ease;
+ }
+ input[type="number"] {
+ -moz-appearance: number-input;
+ }
+ input:focus, select:focus {
+ outline: none;
+ border-color: #0066CC;
+ box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.15);
+ }
+ button {
+ width: 100%;
+ background: linear-gradient(135deg, #0066CC 0%, #0052a3 100%);
+ color: white;
+ border: none;
+ padding: 14px;
+ font-size: 16px;
+ font-weight: 600;
+ border-radius: 8px;
+ cursor: pointer;
+ margin-top: 10px;
+ box-shadow: 0 4px 12px rgba(0, 102, 204, 0.2);
+ transition: all 0.2s ease;
+ }
+ button:hover {
+ transform: translateY(-1px);
+ box-shadow: 0 6px 16px rgba(0, 102, 204, 0.3);
+ }
+ button:active {
+ transform: translateY(1px);
+ }
+ .counter-badge {
+ background-color: #e0f2fe;
+ color: #0369a1;
+ padding: 6px 12px;
+ border-radius: 20px;
+ font-size: 13px;
+ font-weight: 600;
+ display: inline-flex;
+ align-items: center;
+ gap: 6px;
+ margin-bottom: 20px;
+ border: 1px solid #bae6fd;
+ }
+ .invoice-card {
+ background-color: #ffffff;
+ border: 1px dashed #cbd5e1;
+ border-radius: 12px;
+ padding: 24px;
+ flex-grow: 1;
+ display: flex;
+ flex-direction: column;
+ justify-content: space-between;
+ box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+ }
+ .invoice-empty {
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ justify-content: center;
+ text-align: center;
+ color: #94a3b8;
+ height: 100%;
+ padding: 40px 0;
+ }
+ .invoice-empty svg {
+ width: 48px;
+ height: 48px;
+ margin-bottom: 12px;
+ fill: currentColor;
+ }
+ .invoice-data {
+ display: none;
+ }
+ .invoice-header {
+ text-align: center;
+ border-bottom: 1px solid #edf2f7;
+ padding-bottom: 14px;
+ margin-bottom: 16px;
+ }
+ .invoice-header h3 {
+ margin: 0;
+ color: #0066CC;
+ font-size: 16px;
+ letter-spacing: 1px;
+ }
+ .invoice-row {
+ display: flex;
+ justify-content: space-between;
+ margin-bottom: 10px;
+ font-size: 14px;
+ color: #475569;
+ }
+ .invoice-row.divider {
+ border-top: 1px dashed #e2e8f0;
+ margin-top: 12px;
+ padding-top: 12px;
+ }
+ .invoice-row.total {
+ font-size: 18px;
+ font-weight: 700;
+ color: #0066CC;
+ margin-top: 8px;
+ }
+ .status-sync {
+ font-size: 11px;
+ color: #64748b;
+ text-align: center;
+ margin-top: 12px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ gap: 4px;
+ }
+ @media (max-width: 768px) {
+ .main-content {
+ grid-template-columns: 1fr;
+ }
+ .form-panel {
+ border-right: none;
+ border-bottom: 1px solid #edf2f7;
+ }
+ .header-banner {
+ flex-direction: column;
+ gap: 15px;
+ text-align: center;
+ }
+ .header-title h1, .header-title p {
+ text-align: center;
+ }
+ }
+ </style>
+</head>
+<body>
+<div class="dashboard">
+ <div class="header-banner">
+ <div class="logo-area">
+ <img src="https://upload.wikimedia.org/wikipedia/en/f/fa/PrimeWater.png" alt="PrimeWater Logo">
+ </div>
+ <div class="header-title">
+ <h1>Billing Management</h1>
+ <p>Statement Generation Portal</p>
+ </div>
+ </div>
+ <div class="main-content">
+ <div class="panel form-panel">
+ <form id="billingForm">
+ <div class="form-grid">
+ <div class="form-group">
+ <label for="billDate">Billing Date</label>
+ <input type="date" id="billDate" required>
+ </div>
+ <div class="form-group">
+ <label for="location">Branch / Location</label>
+ <input type="text" id="location" placeholder="e.g., Dasmariñas" required>
+ </div>
+ </div>
+ <div class="form-group">
+ <label for="customerName">Customer Full Name</label>
+ <input type="text" id="customerName" placeholder="Enter full name" required>
+ </div>
+ <div class="form-grid">
+ <div class="form-group">
+ <label for="consumption">Consumption (m³)</label>
+ <input type="number" id="consumption" min="0" value="0" step="1" required>
+ </div>
+ <div class="form-group">
+ <label for="customerType">Account Type</label>
+ <select id="customerType">
+ <option value="Regular">Regular</option>
+ <option value="Senior Citizen">Senior Citizen</option>
+ <option value="Solo Parent">Solo Parent</option>
+ </select>
+ </div>
+ </div>
+ <button type="submit" id="submitBtn">Generate & Save Bill</button>
+ </form>
+ </div>
+ <div class="panel output-panel">
+ <div>
+ <div class="counter-badge">
+ <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2
+2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16"
+y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline
+points="10 9 9 9 8 9"></polyline></svg>
+ <span>Transaction: <span id="transactionCount">0</span></span>
+ </div>
+ <div class="invoice-card">
+ <div class="invoice-empty" id="invoiceEmpty">
+ <svg viewBox="0 0 24 24"><path d="M19.5 3.5L18 2l-1.5 1.5L15 2l-1.5 1.5L12 2l1.5 1.5L9 2L7.5 3.5 6 2 4.5 3.5 3 2v20l1.5-1.5L6 22l1.5-1.5L9 22l1.5-1.5L12 22l1.5-1.5L15
+22l1.5-1.5L18 22l1.5-1.5L21 22V2l-1.5 1.5zM19 19.12H5V4.88h14v14.24zM6
+7h12v2H6zm0 4h12v2H6zm0 4h8v2H6z"/></svg>
+ <p>Fill out the form details and trigger calculation to display the summary
+here.</p>
+ </div>
+ <div class="invoice-data" id="invoiceData">
+ <div class="invoice-header">
+ <h3>OFFICIAL STATEMENT</h3>
+ </div>
+ <div class="invoice-row"><span>Date:</span><strong id="outDate">-
+</strong></div>
+ <div class="invoice-row"><span>Location:</span><strong id="outLoc">-
+</strong></div>
+ <div class="invoice-row"><span>Customer:</span><strong id="outName">-
+</strong></div>
+ <div class="invoice-row"><span>Type:</span><strong id="outType">-
+</strong></div>
+ <div class="invoice-row"><span>Usage:</span><strong id="outUsage">-
+</strong></div>
+ <div class="invoice-row"><span>Rate Unit:</span><strong id="outRate">-
+</strong></div>
+
+ <div class="invoice-row divider"><span>Gross Amount:</span><span
+id="outAmount">-</span></div>
+ <div class="invoice-row"><span>Applied Discount:</span><span
+id="outDiscount">-</span></div>
+ <div class="invoice-row total"><span>Total Bill:</span><span id="outTotal">-
+</span></div>
+ </div>
+ </div>
+ </div>
+
+ <div class="status-sync" id="syncStatus"></div>
+ </div>
+ </div>
+</div>
+<script>
+ let transactionCount = 0;
+ const scriptUrl = 'https://script.google.com/macros/s/AKfycbz0HwleX4egGCSvoi8m8tf-ZcscGCDrE14clS3l7fsY4i3urWTMPO2Ku4Pa_vAMCmLk/exec';
+ window.addEventListener('DOMContentLoaded', () => {
+ document.getElementById('billDate').value = new Date().toISOString().split('T')[0];
+ });
+ document.getElementById('billingForm').addEventListener('submit', function(e) {
+ e.preventDefault();
+ const submitBtn = document.getElementById('submitBtn');
+ const syncStatus = document.getElementById('syncStatus');
+
+ submitBtn.disabled = true;
+ submitBtn.textContent = 'Processing...';
+ syncStatus.innerHTML = ' Transmitting transaction safely to Cloud Sheets...';
+ const date = document.getElementById('billDate').value;
+ const location = document.getElementById('location').value;
+ const customerName = document.getElementById('customerName').value;
+ const consumption = parseFloat(document.getElementById('consumption').value);
+ const customerType = document.getElementById('customerType').value;
+ let rate = 0;
+ if (consumption >= 1 && consumption <= 20) {
+ rate = 25.00;
+ } else if (consumption >= 21 && consumption <= 40) {
+ rate = 35.00;
+ } else if (consumption >= 41 && consumption <= 60) {
+ rate = 45.00;
+ } else if (consumption > 60) {
+ rate = 60.00;
+ }
+ const amount = consumption * rate;
+ let discountPercent = 0;
+ if (customerType === 'Senior Citizen') {
+ discountPercent = 0.25;
+ } else if (customerType === 'Solo Parent') {
+ discountPercent = 0.15;
+ }
+ const discount = amount * discountPercent;
+ const totalBill = amount - discount;
+ transactionCount++;
+ document.getElementById('transactionCount').textContent = transactionCount;
+ document.getElementById('outDate').textContent = date;
+ document.getElementById('outLoc').textContent = location;
+ document.getElementById('outName').textContent = customerName;
+ document.getElementById('outType').textContent = customerType;
+ document.getElementById('outUsage').textContent = consumption + ' m³';
+ document.getElementById('outRate').textContent = '₱' + rate.toFixed(2);
+ document.getElementById('outAmount').textContent = '₱' + amount.toFixed(2);
+ document.getElementById('outDiscount').textContent = '- ₱' + discount.toFixed(2);
+ document.getElementById('outTotal').textContent = '₱' + totalBill.toFixed(2);
+ document.getElementById('invoiceEmpty').style.display = 'none';
+ document.getElementById('invoiceData').style.display = 'block';
+ const dataToSend = {
+ date: date,
+ location: location,
+ customerName: customerName,
+ consumption: consumption,
+ customerType: customerType,
+ rate: rate,
+ amount: amount,
+ discount: discount,
+ totalBill: totalBill
+ };
+ fetch(scriptUrl, {
+ method: 'POST',
+ mode: 'no-cors',
+ headers: {
+ 'Content-Type': 'application/json'
+ },
+ body: JSON.stringify(dataToSend)
+ })
+ .then(() => {
+ syncStatus.innerHTML = ' Successfully archived to Google Sheets.';
+ setTimeout(() => { syncStatus.innerHTML = ''; }, 4000);
+ })
+ .catch(err => {
+ console.error(err);
+ syncStatus.innerHTML = ' Sheet sync interrupted. Check connection terminal.';
+ })
+ .finally(() => {
+ submitBtn.disabled = false;
+ submitBtn.textContent = 'Generate & Save Bill';
+ });
+ });
+</script>
+</body>
+</html>
+
+
+function doPost(e) {
+ try {
+ var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+ var data = JSON.parse(e.postData.contents);
+
+ sheet.appendRow([
+ data.date,
+ data.location,
+ data.customerName,
+ data.consumption,
+ data.customerType,
+ data.rate,
+ data.amount,
+ data.discount,
+ data.totalBill
+ ]);
+
+ return ContentService.createTextOutput(JSON.stringify({"status": "success"}))
+ .setMimeType(ContentService.MimeType.JSON);
+ } catch(error) {
+ return ContentService.createTextOutput(JSON.stringify({"status": "error", "message":
+error.toString()}))
+ .setMimeType(ContentService.MimeType.JSON);
+ }
+}
