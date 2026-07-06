@@ -1,0 +1,129 @@
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animo Portal | Student Registration</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="top-glow-accent"></div>
+
+    <header class="app-header">
+        <div class="header-inner">
+            <div class="branding-group">
+                <div class="school-photo-frame" id="photoFrame">
+                    <img src="logo.png" id="schoolLogo" alt="DLSU Badge">
+                </div>
+                <div class="text-meta">
+                    <h1>De La Salle University Dasmariñas</h1>
+                    <p class="app-tag">Student Entry Portal</p>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="admin.html" class="action-btn action-secondary" style="text-decoration: none; display: inline-block;">Admin Console</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="workspace-grid" style="grid-template-columns: 1fr; max-width: 650px;">
+        <section class="form-container">
+            <div class="glass-card main-form-card">
+                <div class="card-identity">
+                    <div class="identity-lead">
+                        <div class="bullet-dot"></div>
+                        <h2>Student Registration</h2>
+                    </div>
+                    <span id="formBadge" class="interactive-badge status-create">Student Input</span>
+                </div>
+                <p class="panel-subtext">Welcome to De La Salle University - Dasmariñas student registration page.</p>
+
+                <form id="studentRegistrationForm" novalidate>
+                    <input type="hidden" id="studentPrimaryKey">
+
+                    <div class="form-group lock-accent">
+                        <label> Student ID</label>
+                        <div class="input-lock-wrapper">
+                            <input type="text" id="autoIDDisplay" readonly value="CALCULATING..." class="locked-field">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" placeholder="Enter full legal name">
+                        <span class="error-indicator">Please provide a valid name (minimum 2 characters)</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="emailAddress">Email address </label>
+                        <input type="email" id="emailAddress" placeholder="username@dlsud.edu.ph">
+                        <span class="error-indicator">Please provide an email address</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="academicCourse">Academic Program</label>
+                        <select id="academicCourse">
+                            <option value="" disabled selected>Select your preferred course </option>
+                            <option value="BS Computer Science">BS Computer Science</option>
+                            <option value="BS Information Technology">BS Information Technology</option>
+                            <option value="BS Business Management">BS Business Management</option>
+                            <option value="AB Communication Arts">AB Communication Arts</option>
+
+                        </select>
+                        <span class="error-indicator">Please select an academic course pathway</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="yearClassification">Year Level</label>
+                        <select id="yearClassification">
+                            <option value="" disabled selected>Select block tier</option>
+                            <option value="1">1st Year</option>
+                            <option value="2">2nd Year</option>
+                            <option value="3">3rd Year</option>
+                            <option value="4">4th Year</option>
+                        </select>
+                        <span class="error-indicator">Please select a year classification tier</span>
+                    </div>
+
+                    <div class="action-grid">
+                        <button type="submit" id="submitActionBtn" class="action-btn action-primary">Register</button>
+                        <button type="button" id="discardActionBtn" class="action-btn action-secondary hidden">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <div id="promptVerificationModal" class="modal-dimmer-overlay hidden">
+        <div class="modal-alert-window confirmation-bounce">
+            <div class="modal-icon-badge warning-color">❓</div>
+            <h3>Are you sure the data are correct?</h3>
+            <p>Please check before confirming</p>
+            <div class="modal-btn-row">
+                <button id="denyVerificationBtn" class="modal-btn dismiss-modal">Review</button>
+                <button id="allowVerificationBtn" class="modal-btn commit-modal">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="successExecutionModal" class="modal-dimmer-overlay hidden">
+        <div class="modal-alert-window execution-bounce">
+            <div class="modal-icon-badge success-color">✓</div>
+            <h3 id="successModalHeadline">Registration Success</h3>
+            <p id="successModalBody">Profile management</p>
+            <div class="modal-btn-row single-btn-row">
+                <button id="acknowledgeSuccessBtn" class="modal-btn acknowledge-modal">Acknowledge</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastNotificationAlert" class="toast-popup-window hidden"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

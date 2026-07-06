@@ -1,0 +1,89 @@
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animo Analytics | Management Console</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="top-glow-accent"></div>
+
+    <header class="app-header">
+        <div class="header-inner">
+            <div class="branding-group">
+                <div class="school-photo-frame" id="photoFrame">
+                    <img src="logo.png" id="schoolLogo" alt="DLSU Badge">
+                </div>
+                <div class="text-meta">
+                    <h1>De La Salle University Dasmariñas</h1>
+                    <p class="app-tag">Student Information Management System</p>
+                </div>
+            </div>
+            <div class="metrics-cluster" style="display: flex; gap: 1rem; align-items: center;">
+                <a href="index.html" class="action-btn action-secondary" style="text-decoration: none; padding: 0.75rem 1.25rem;">Registration Page</a>
+                <div class="metric-card active-pulse">
+                    <div class="metric-icon">👥</div>
+                    <div class="metric-body">
+                        <span id="metricCount" class="count-value">0</span>
+                        <span class="count-label">Active Records</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="workspace-grid" style="grid-template-columns: 1fr;">
+        <section class="display-container">
+            <div class="glass-card table-display-card">
+                <div class="display-filtering-header">
+                    <div class="filtering-lead">
+                        <div class="card-identity">
+                            <div class="identity-lead">
+                                <div class="bullet-dot"></div>
+                                <h2>Registered Directory Database</h2>
+                            </div>
+                        </div>
+                        
+                    </div>
+                    <div class="search-input-frame">
+                        <span class="search-lens-graphic">🔍</span>
+                        <input type="text" id="liveSearchEngine" placeholder="Filter names, IDs, courses...">
+                    </div>
+                </div>
+
+                <div class="responsive-table-scrollbox">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Course</th>
+                                <th>Year</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="directoryOutputRows"></tbody>
+                    </table>
+                    
+                    <div id="fallbackStateBox" class="empty-fallback-box hidden">
+                        <div class="animated-icon-spinner">📁</div>
+                        <h4>No Active Records</h4>
+                        <p>There are no currently registered students.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="toastNotificationAlert" class="toast-popup-window hidden"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
